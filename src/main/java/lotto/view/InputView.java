@@ -1,4 +1,4 @@
-package lotto;
+package lotto.view;
 
 import java.io.BufferedReader;
 import java.io.IOException;

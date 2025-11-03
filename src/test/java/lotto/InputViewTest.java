@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.StringReader;
+import lotto.view.InputView;
 import org.junit.jupiter.api.Test;
 
 class InputViewTest {
