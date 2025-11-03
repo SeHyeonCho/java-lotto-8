@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.StringReader;
+import java.util.HashSet;
 import java.util.Set;
 import lotto.view.InputView;
 import org.junit.jupiter.api.Test;
@@ -63,5 +64,29 @@ class InputViewTest {
         assertThat(consoleOutput).contains("[ERROR]");
         assertThat(consoleOutput).contains("당첨 번호를 입력해 주세요.");
     }
+
+    @Test
+    void 보너스_번호가_당첨_번호와_중복일시_에러메시지가_출려된다() throws IOException {
+        String input = "6\n7\n";
+        BufferedReader br = new BufferedReader(new StringReader(input));
+        InputView inputView = new InputView(br);
+
+        Set<Integer> winningNumbers = new HashSet<>(Set.of(1, 2, 3, 4, 5, 6));
+
+        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outStream));
+
+        int bonus = inputView.readBonusNumber(winningNumbers);
+
+        System.setOut(originalOut);
+        String consoleOutput = outStream.toString();
+
+        assertThat(bonus).isEqualTo(7);
+        assertThat(consoleOutput).contains("[ERROR]");
+        assertThat(consoleOutput).contains("보너스 번호를 입력해 주세요.");
+    }
+
+
 
 }

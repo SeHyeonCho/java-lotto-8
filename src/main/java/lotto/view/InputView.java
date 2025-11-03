@@ -47,4 +47,19 @@ public class InputView {
             }
         }
     }
+
+    public int readBonusNumber(Set<Integer> winningNumbers) throws IOException {
+        while (true) {
+            try {
+                System.out.println();
+                System.out.println("보너스 번호를 입력해 주세요.");
+                String input = br.readLine();
+                int bonusNum = Parser.parseInt(input);
+                Validator.validateBonus(bonusNum, winningNumbers);
+                return bonusNum;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
 }
