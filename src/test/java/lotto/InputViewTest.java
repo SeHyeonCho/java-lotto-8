@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.StringReader;
+import java.util.Set;
 import lotto.view.InputView;
 import org.junit.jupiter.api.Test;
 
@@ -41,6 +42,26 @@ class InputViewTest {
         int amount = inputView.readLottoAmount();
 
         assertThat(amount).isEqualTo(8);
+    }
+
+    @Test
+    void 담청_번호_크기가_6_이상일시_에러메시지가_출려된다() throws IOException {
+        String input = "1, 2, 3, 4, 5, 6, 7\n1, 2, 3, 4, 5, 6\n";
+        BufferedReader br = new BufferedReader(new StringReader(input));
+        InputView inputView = new InputView(br);
+
+        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outStream));
+
+        Set<Integer> numbers = inputView.readWinningNumbers();
+
+        System.setOut(originalOut);
+        String consoleOutput = outStream.toString();
+
+        assertThat(numbers.size()).isEqualTo(6);
+        assertThat(consoleOutput).contains("[ERROR]");
+        assertThat(consoleOutput).contains("당첨 번호를 입력해 주세요.");
     }
 
 }
