@@ -32,7 +32,7 @@ public class OutputView {
         System.out.printf("6개 일치 (%s원) - %d개%n", nf.format(RANK1.prize), result.get(RANK1));
 
         long total = result.totalPrize();
-        double rate = Math.round((double) total / count * 100 * 10) / 10.0;
+        double rate = Math.round((double) total / (count * 1000) * 100 * 10) / 10.0;
 
         System.out.printf("총 수익률은 %s%%입니다.%n", nf.format(rate));
     }
